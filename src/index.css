@@ -1,0 +1,88 @@
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;700&family=Sora:wght@500;700&display=swap');
+
+:root {
+  --bg: #06080f;
+  --text: #f2ece0;
+  --muted: #a7afbf;
+  --line: #252c3a;
+  --accent: #dc6c44;
+  --accent-soft: #f0b393;
+  --font-display: 'Anton', sans-serif;
+  --font-accent: 'Sora', sans-serif;
+  --font-body: 'Manrope', sans-serif;
+
+  font-family: var(--font-body);
+  line-height: 1.45;
+  font-weight: 400;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(220, 108, 68, 0.17), transparent 36%),
+    radial-gradient(circle at 81% 84%, rgba(96, 162, 255, 0.13), transparent 42%),
+    var(--bg);
+  color: var(--text);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+a,
+button,
+input {
+  font: inherit;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  border: 1px solid var(--line);
+  cursor: pointer;
+  transition: transform 0.15s ease, filter 0.15s ease, background-color 0.2s ease;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid rgba(220, 108, 68, 0.8);
+  outline-offset: 2px;
+}
+
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid rgba(220, 108, 68, 0.8);
+  outline-offset: 2px;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 400;
+}
+
+p {
+  font-size: 0.96rem;
+}
+
+input::placeholder {
+  color: #7f8694;
+}
+
+strong {
+  font-weight: 500;
+}

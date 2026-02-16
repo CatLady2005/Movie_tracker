@@ -1,0 +1,343 @@
+📄 Product Requirements Document
+Global Movie Tracker (MVP)
+1. Executive Summary
+
+The Global Movie Tracker is a web-based application that allows users to browse, rate, and track movies from all countries using data fetched from a public movie API.
+
+The platform supports:
+
+7,000+ movies
+
+Public rating system (1–5 stars, half-star increments)
+
+Public commenting
+
+Top Rated and Trending sections
+
+Movie detail pages with:
+
+Poster
+
+Release date
+
+Engaging short plot summary
+
+Main cast (names + images)
+
+This MVP does not require user accounts and focuses on discovery and community interaction.
+
+2. Product Vision
+
+To provide a simple, globally inclusive movie discovery and rating platform that enables users to explore international cinema without requiring registration.
+
+3. Scope Definition
+3.1 In Scope (MVP)
+
+Integration with public movie API
+
+Support for 7,000+ movies
+
+Movie browsing interface
+
+Movie detail pages
+
+1–5 star rating system (0.5 increments)
+
+Commenting system
+
+Trending section
+
+Top Rated section
+
+Local “Watched” toggle (browser storage)
+
+Responsive UI
+
+3.2 Out of Scope
+
+User accounts
+
+Personalized recommendations
+
+Social following
+
+Admin moderation panel
+
+Advanced filtering (genre, language, etc.)
+
+Multi-language UI
+
+4. System Architecture (MVP-Level)
+4.1 Data Flow
+
+Public Movie API → Backend Server → Database (Ratings & Comments) → Frontend UI
+
+External Data (from API)
+
+Movie title
+
+Poster image
+
+Release date
+
+Overview
+
+Country
+
+Cast information
+
+Internal Data (Stored Locally)
+
+Ratings
+
+Comments
+
+Trending calculation data
+
+5. Functional Requirements
+5.1 Movie Browsing
+
+The system shall:
+
+Display movie grid with:
+
+Poster
+
+Title
+
+Average rating
+
+Support pagination (important for 7,000+ movies)
+
+Fetch movies from API dynamically
+
+5.2 Movie Detail Page
+
+Each movie page shall display:
+
+Poster
+
+Title
+
+Country
+
+Release date
+
+Short engaging summary (max ~300 characters)
+
+Average rating (1 decimal place)
+
+Total rating count
+
+Rating input (1–5 stars, 0.5 increments)
+
+Comment section
+
+Main cast (top 5–8 actors with images)
+
+5.3 Rating System
+Rules:
+
+Rating scale: 1–5
+
+Half-star increments allowed (e.g., 2.5, 4.5)
+
+Multiple ratings allowed (MVP constraint)
+
+System Behavior:
+
+Store rating with timestamp
+
+Recalculate average dynamically
+
+Display rating count
+
+Database Field:
+
+rating_value DECIMAL(2,1)
+
+5.4 Comments
+
+Users can:
+
+Enter optional name
+
+Write comment
+
+Submit rating with comment
+
+Display:
+
+Name (default: Anonymous)
+
+Rating
+
+Comment
+
+Date
+
+Basic validation:
+
+Minimum length: 3 characters
+
+Maximum length: 500 characters
+
+5.5 Trending Section
+Definition (MVP Logic)
+
+Trending = Movies with highest number of ratings in last 7 days
+
+This requires:
+
+Timestamp tracking
+
+Query filtering by date
+
+5.6 Top Rated Section
+
+Top Rated = Movies sorted by:
+
+Highest average rating
+
+Minimum 5 ratings required
+
+Prevents unfair ranking from single ratings.
+
+5.7 Watched Feature
+
+“Mark as Watched” button
+
+Stored in browser local storage
+
+No cross-device sync
+
+6. Non-Functional Requirements
+Requirement	Target
+Page Load Time	< 2 seconds
+API Response Handling	Graceful error handling
+Mobile Responsiveness	Required
+Database Scalability	Support 7,000+ movie references
+Security	Basic input sanitization
+7. Performance Considerations (Important for 7,000+ Movies)
+
+Because you’re using a public API and large dataset:
+
+Required:
+
+Pagination (20–50 movies per page)
+
+Lazy loading images
+
+API caching layer (backend cache recommended)
+
+Do NOT fetch all 7,000 movies at once
+
+8. Data Storage Strategy
+
+You have two architectural options:
+
+Option A (Recommended MVP)
+
+Fetch movies from API when requested
+
+Store ratings/comments locally
+
+Cache frequently accessed movies
+
+Option B
+
+Import 7,000+ movies into your database
+
+Serve everything internally
+
+For MVP simplicity → Option A is better.
+
+9. MoSCoW Prioritization
+Must Have
+
+API integration
+
+Movie browsing with pagination
+
+Detail page
+
+Rating (half stars)
+
+Comments
+
+Top Rated
+
+Trending
+
+Should Have
+
+Watched toggle
+
+Minimum rating threshold
+
+Could Have
+
+Search bar
+
+Filter by country
+
+Won’t Have
+
+Accounts
+
+Recommendation engine
+
+10. Risks & Mitigation
+Risk	Impact	Mitigation
+API rate limits	High	Add backend caching
+API downtime	Medium	Show fallback message
+Rating spam	Medium	IP rate limit
+Performance lag	High	Pagination + caching
+11. Success Metrics (MVP)
+
+Number of ratings submitted
+
+Average ratings per movie
+
+Number of comments
+
+Daily active users
+
+Average session duration
+
+12. Technical Recommendation (For a Strong Project)
+
+Frontend:
+
+React / Next.js
+
+Backend:
+
+Node.js / Express
+
+Database:
+
+PostgreSQL or MongoDB
+
+Why?
+
+Good for API-based apps
+
+Easy scaling
+
+Clean portfolio presentation
+
+✅ Consistency Check
+
+Your choices are technically coherent:
+
+No accounts → simplified auth
+
+7,000+ movies → requires pagination
+
+API usage → scalable
+
+MVP scope → manageable
+
+No logical conflicts detected
+Make sure to make a separate.env file and store the following tmdb api key in it.  VITE_TMDB_API_KEY=0431f0cff720c4dd6df18d42e25c3acb
